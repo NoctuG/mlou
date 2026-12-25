@@ -360,10 +360,10 @@ footer:
 # INJECT >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>> start
 inject:
   # Whether to enable inject
-  enable: false
+  enable: true
   # Inject custom head html code
   head: 
-    -
+    - '<meta http-equiv="Content-Security-Policy" content="default-src ''self''; script-src ''self'' ''unsafe-inline'' https://registry.npmmirror.com; style-src ''self'' ''unsafe-inline'' https://registry.npmmirror.com https://fonts.googleapis.com; font-src ''self'' data: https://registry.npmmirror.com https://fonts.gstatic.com; img-src ''self'' data: https:; connect-src ''self'' https://admin.mlou.xyz https://v1.hitokoto.cn https://waline-1-p3250854.deta.app; frame-src ''self'' https://waline-1-p3250854.deta.app; object-src ''none''; base-uri ''self''; form-action ''self'' https://waline-1-p3250854.deta.app">'
     -
   # Inject custom footer html code
   footer:

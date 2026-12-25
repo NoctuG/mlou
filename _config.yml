@@ -113,6 +113,12 @@ css_minifier:
   exclude:
     - tailwind.source.css
     - category-list.styl
+    - '**/vendor/*.css'
+js_minifier:
+  exclude:
+    - '*.min.js'
+    - '**/vendor/*.js'
+    - '**/pages/*.js'
 
 
 # Deployment

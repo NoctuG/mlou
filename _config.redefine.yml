@@ -147,17 +147,8 @@ home_banner:
     # Whether to enable
     enable: false
     # Social links
-    links:
-      github:  # your GitHub URL
-      instagram: # your Instagram URL
-      zhihu:  # your ZhiHu URL
-      twitter:  # your twitter URL
-      email:  # your email
-      # ...... # you can add more
-    # Social links with QRcode drawers
-    qrs:
-      weixin:  # your Wechat QRcode image URL
-      # ...... # you can add more
+    links: []
+    qrs: []
 # HOME BANNER <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<< end
 
 

@@ -9,11 +9,11 @@ tags:
 title: Kasm部署
 updated: '2024-02-06T20:18:26.960+08:00'
 ---
-{% notel red 提醒 %}
+{% callout type="red" title="提醒" %}
 
 此应用所需的磁盘空间较大，对CPU配置的要求较高，请酌情考虑部署。
 
-{% endnotel %}
+{% endcallout %}
 
 # Kasm 介绍
 

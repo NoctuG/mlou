@@ -108,18 +108,29 @@ ignore:
 ## Plugins: https://hexo.io/plugins/
 ## Themes: https://hexo.io/themes/
 theme: redefine
-all_minifier: true
-css_minifier:
-  exclude:
-    - tailwind.source.css
-    - category-list.styl
-    - '**/vendor/*.css'
-js_minifier:
-  exclude:
-    - '*.min.js'
-    - '**/vendor/*.js'
-    - '**/pages/*.js'
-
+minifyObfuscator:
+  enable: true
+  html:
+    enable: true
+    options:
+      minifyJs: false
+      minifyCss: false
+      minifySvg: false
+  css:
+    enable: true
+    exclude:
+      - tailwind.source.css
+      - category-list.styl
+      - '**/vendor/*.css'
+  js:
+    minify:
+      enable: true
+      exclude:
+        - '*.min.js'
+        - '**/vendor/*.js'
+        - '**/pages/*.js'
+    obfuscator:
+      enable: false
 
 # Deployment
 ## Docs: https://hexo.io/docs/one-command-deployment

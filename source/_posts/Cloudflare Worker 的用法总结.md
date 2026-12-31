@@ -164,11 +164,11 @@ const config = {
 
 自定义域名配置：请自行研究设置方法。
 
-{% notel red 提醒 %}
+{% callout type="red" title="提醒" %}
 Vercel 对请求时长有10秒限制，而画图可能需要20-30秒，因此使用Vercel部署时文本转图功能不可用。
 解决方法：可以反代Cloudflare Workers AI的API，修改 `src/components/AxiosInstance.js`中的baseURL为反代地址后，再进行部署。
 
-{% endnotel %}
+{% endcallout %}
 
 # Github 加速
 

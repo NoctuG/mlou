@@ -4,8 +4,8 @@
 
 # Site
 title: Mlou
-subtitle: ''
-description: ''
+subtitle: '技术与生活记录'
+description: 'Mlou 的技术与生活记录。'
 keywords:
 author: Vhlee
 language: zh-CN
@@ -13,7 +13,7 @@ timezone: 'Asia/Shanghai'
 
 # URL
 ## Set your site url here. For example, if you use GitHub Page, set url as 'https://username.github.io/project'
-url: https://mlou.xyz
+url: https://mlou.cc
 permalink_defaults:
 pretty_urls:
   trailing_index: true # Set to false to remove trailing 'index.html' from permalinks
@@ -66,19 +66,8 @@ index_generator:
 
 # Category & Tag
 default_category: uncategorized
-category_map:
-  技术
-  生活
-  其他
-  VPS
-tag_map:
-  面板
-  网络
-  故障
-  Cloudflare
-  应用
-  接口
-  Docker
+category_map: {} # Slug overrides only; categories come from post front matter
+tag_map: {} # Slug overrides only; tags come from post front matter
 
 # Metadata elements
 ## https://developer.mozilla.org/en-US/docs/Web/HTML/Element/meta

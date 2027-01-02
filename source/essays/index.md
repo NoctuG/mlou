@@ -5,5 +5,4 @@ type: shuoshuo
 ---
 <div id="qexot"></div>
 <link rel="stylesheet" href="/css/vendor/qexo-talks.css" integrity="sha384-rUzGeM/ROIdCr4zpdvE8kEQb0cJnZU+xOxhtcxHHyJhxwtU6Wyp1zS36Tgwhi69v" crossorigin="anonymous">
-<script src="/js/vendor/qexo-talks.js" integrity="sha384-tlsE45ZonKezdGBtNA7LTO9bLbKZ4348XC5f2uBTXHFRhvwu8vELzhV0cfp9WKfC" crossorigin="anonymous" data-swup-reload-script></script>
-<script src="/js/pages/essays.js" integrity="sha384-x/TMtL3XAvxmapvImmvmb5HN/WJzfGFnMfDgjFW38HOubMAsOpMGVdXUj02UnSlA" crossorigin="anonymous" data-swup-reload-script></script>
+<script src="/js/vendor/qexo-talks.js" integrity="sha384-Q2T7+Qoqsg8csroNCU8cyJCSQT9Bf1wbGnWP8fkJFE18D0xEFpvWLyELJKYcJaav" crossorigin="anonymous" data-swup-reload-script></script>

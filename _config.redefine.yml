@@ -393,7 +393,7 @@ inject:
   enable: true
   # Inject custom head html code
   head: 
-    - '<meta http-equiv="Content-Security-Policy" content="default-src ''self''; script-src ''self'' ''unsafe-inline'' https://registry.npmmirror.com https://giscus.app; style-src ''self'' ''unsafe-inline'' https://registry.npmmirror.com https://fonts.googleapis.com; font-src ''self'' data: https://registry.npmmirror.com https://fonts.gstatic.com; img-src ''self'' data: https:; connect-src ''self'' https://hexo-cms-web.vercel.app https://v1.hitokoto.cn https://giscus.app; frame-src ''self'' https://giscus.app; object-src ''none''; base-uri ''self''; form-action ''self''">'
+    - '<meta http-equiv="Content-Security-Policy" content="default-src ''self''; script-src ''self'' ''unsafe-inline'' https://registry.npmmirror.com https://giscus.app; style-src ''self'' ''unsafe-inline'' https://registry.npmmirror.com https://fonts.googleapis.com https://giscus.app; font-src ''self'' data: https://registry.npmmirror.com https://fonts.gstatic.com; img-src ''self'' data: https:; connect-src ''self'' https://hexo-cms-web.vercel.app https://v1.hitokoto.cn https://giscus.app; frame-src ''self'' https://giscus.app; object-src ''none''; base-uri ''self''; form-action ''self''">'
     -
   # Inject custom footer html code
   footer:

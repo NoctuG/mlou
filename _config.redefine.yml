@@ -11,21 +11,22 @@
 info:
   # Site title
   title: Mlou
+  subtitle: 技术与生活记录
   # Author name
   author: Jeed
   # Site URL
-  url: https://mlou.xyz
+  url: https://mlou.cc
 # BASIC INFORMATION <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<< end
 
 
 # IMAGE CONFIGURATION >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>> start
 defaults:
   # Favicon
-  favicon: /images/site-favicon.svg
+  favicon: /images/redefine-favicon.svg # Built-in fallback until the original is available
   # Site logo
   logo: 
   # Site avatar
-  avatar: /images/site-avatar.svg
+  avatar: /images/redefine-avatar.svg # Built-in fallback until the original is available
 # IMAGE CONFIGURATION <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<< end
 
 
@@ -35,6 +36,7 @@ colors:
   primary: "#4169E1"
   # Secondary color (beta)
   secondary: "#F0FFFF"
+  default_mode: light
 # COLORS <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<< end
 
 
@@ -46,12 +48,16 @@ global:
     chinese: 
       enable: true # Whether to enable custom chinese fonts
       family: Noto Sans SC # Font family
-      url:  # Font URL to CSS file
+      url: "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap"
     # English fonts
     english: 
       enable: true # Whether to enable custom english fonts
       family: Farsan  # Font family
-      url:  # Font URL to CSS file
+      url: "https://fonts.googleapis.com/css2?family=Farsan&display=swap"
+    title:
+      enable: false
+      family:
+      url:
   # Content max width
   content_max_width: 1000px
   # Sidebar width
@@ -73,6 +79,12 @@ global:
     post_pv: false # post page view
   # Whether to enable single page experience (using swup). See https://swup.js.org/. similar to pjax
   single_page: true
+  preloader:
+    enable: false
+    custom_message:
+  side_tools:
+    gear_rotation: true
+    auto_expand: false
   # Open Graph metadata
   open_graph:
     enable: true
@@ -106,15 +118,19 @@ home_banner:
   style: fixed # static or fixed
   # Home banner image
   image: 
-    light: https://imgxscc.imgix.net/assets/background.webp # light mode
-    dark: https://imgxscc.imgix.net/assets/background-dark.webp # dark mode
+    # Original Imgix images did not load during verification; retain URLs for restoration.
+    # light: https://imgxscc.imgix.net/assets/background.webp
+    # dark: https://imgxscc.imgix.net/assets/background-dark.webp
+    light: /images/wallhaven-wqery6-light.webp
+    dark: /images/wallhaven-wqery6-dark.webp
   # Home banner title
   title: Go with windy
   # Home banner subtitle
   subtitle:
     text: [人生代代无穷已，江月年年望相似] # subtitle text, array
     hitokoto:  # 一言配置
-      enable: true# Whether to enable hitokoto
+      enable: true # Whether to enable hitokoto
+      show_author: false
       api: https://v1.hitokoto.cn?c=i&k=c # API URL, can add types, see https://developer.hitokoto.cn/sentence/#%E5%8F%A5%E5%AD%90%E7%B1%BB%E5%9E%8B-%E5%8F%82%E6%95%B0
     typing_speed: 100 # Typing speed (ms)
     backing_speed: 80 # Backing speed (ms)
@@ -146,18 +162,9 @@ home_banner:
   social_links:
     # Whether to enable
     enable: false
-    # Social links
-    links:
-      github:  # your GitHub URL
-      instagram: # your Instagram URL
-      zhihu:  # your ZhiHu URL
-      twitter:  # your twitter URL
-      email:  # your email
-      # ...... # you can add more
-    # Social links with QRcode drawers
-    qrs:
-      weixin:  # your Wechat QRcode image URL
-      # ...... # you can add more
+    style: default
+    links: [] # Redefine 2.9 uses [{icon, url}]
+    qrs: [] # Redefine 2.9 uses [{icon, qr}]
 # HOME BANNER <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<< end
 
 
@@ -170,6 +177,9 @@ navbar:
     left: "#f78736" #left side 
     right: "#367df7"  #right side
     transparency: 35 #percent (10-99)
+  width:
+    home: 1200px
+    pages: 1000px
   # Navbar links
   links:
     Home: 
@@ -218,6 +228,7 @@ home:
     position: left # Sidebar position. left, right
     first_item: menu # First item in sidebar. menu, info
     announcement: # Announcement text
+    show_on_mobile: true
     links:
       标签:
         path: /tags 
@@ -230,6 +241,7 @@ home:
         path: /masonry/
   # Article date format
   article_date_format: auto # auto, relative, YYYY-MM-DD, YYYY-MM-DD HH:mm:ss etc.
+  excerpt_length: 200
   # Article categories visibility
   categories:
     enable: true  # Whether to enable
@@ -251,7 +263,15 @@ articles:
     image_alignment: center # image alignment. left, center
     image_caption: false # Whether to display image caption
     link_icon: true # Whether to display link icon
+    delete_mask: false
     title_alignment: left # Title alignment. left, center
+    headings_top_spacing:
+      h1: 3.2rem
+      h2: 2.4rem
+      h3: 1.9rem
+      h4: 1.6rem
+      h5: 1.4rem
+      h6: 1.3rem
   # Word count. Requires hexo-wordcount (npm install hexo-wordcount). See https://github.com/willin/hexo-wordcount
   word_count:
     enable: true # Whether to enable
@@ -266,6 +286,9 @@ articles:
   code_block:
     copy: true # Whether to enable code block copy button
     style: mac # mac | simple
+    highlight_theme:
+      light: github
+      dark: vs2015
     font: # Custom font
       enable: false # Whether to enable
       family: # Font family
@@ -283,6 +306,7 @@ articles:
     default: cc_by_nc_sa # Default license, can be cc_by_nc_sa, cc_by_nd, cc_by_nc, cc_by_sa, cc_by, all_rights_reserved, public_domain
   # Whether to enable lazyload for images
   lazyload: true
+  pangu_js: false
   # Article recommendation. Requires nodejieba (npm install nodejieba). Transplanted from hexo-theme-volantis.
   recommendation:
     # Whether to enable article recommendation
@@ -302,22 +326,27 @@ articles:
 
 # COMMENT >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>> start
 comment:
-  # Whether to enable comment
+  # Giscus stores new comments in GitHub Discussions. Retain old Waline settings for historical recovery.
   enable: true
   # Comment system
-  system: waline # waline, gitalk, twikoo, giscus
+  system: giscus # waline, gitalk, twikoo, giscus
   # System configuration
   config:
     # Waline comment system. See https://waline.js.org/
     waline:
       serverUrl: https://waline-1-p3250854.deta.app # Waline server URL. e.g. https://example.example.com
       lang: zh-CN # Waline language. e.g. zh-CN, en-US. See https://waline.js.org/guide/client/i18n.html
+      emoji: []
+      recaptchaV3Key:
+      turnstileKey:
+      reaction: false
     # Gitalk comment system. See https://github.com/gitalk/gitalk
     gitalk:
       clientID: # GitHub Application Client ID
       clientSecret: # GitHub Application Client Secret
       repo: # GitHub repository
       owner: # GitHub repository owner
+      proxy:
     # Twikoo comment system. See https://twikoo.js.org/
     twikoo:
       version: 1.6.10 # Twikoo version, do not modify if you dont know what it is
@@ -325,15 +354,15 @@ comment:
       region: # Twikoo region. can be empty
     # Giscus comment system. See https://giscus.app/
     giscus:
-      repo: # Github repository name e.g. EvanNotFound/hexo-theme-redefine
-      repo_id: # Github repository id
-      category: # Github discussion category
-      category_id: # Github discussion category id
+      repo: NoctuG/mlou
+      repo_id: R_kgDOHgYHgg
+      category: Announcements
+      category_id: DIC_kwDOHgYHgs4DO_RK
       mapping: pathname # Which value to use as the unique identifier for the page. e.g. pathname, url, title, og:title. DO NOT USE og:title WITH PJAX ENABLED since pjax will not update og:title when the page changes
-      strict: 0 # Whether to enable strict mode. e.g. 0, 1
-      reactions_enabled: 1 # Whether to enable reactions. e.g. 0, 1
-      emit_metadata: 0 # Whether to emit metadata. e.g. 0, 1
-      lang: en # Giscus language. e.g. en, zh-CN, zh-TW
+      strict: '1' # Match the article pathname exactly
+      reactions_enabled: '1'
+      emit_metadata: '0'
+      lang: zh-CN
       input_position: bottom # Place the comment box above/below the comments. e.g. top, bottom
       loading: lazy # Load the comments lazily
 # COMMENT <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<< end
@@ -347,6 +376,7 @@ footer:
   icon: '<i class="fa-solid fa-heart fa-beat" style="--fa-animation-duration: 0.5s; color: #f54545"></i>'
   # The start time of the website, format: YYYY/MM/DD HH:mm:ss
   start: 2022/8/17 11:45:14
+  statistics: true
   # Footer message
   customize:
   # ICP record number. See https://beian.miit.gov.cn/
@@ -363,7 +393,7 @@ inject:
   enable: true
   # Inject custom head html code
   head: 
-    - '<meta http-equiv="Content-Security-Policy" content="default-src ''self''; script-src ''self'' ''unsafe-inline'' https://registry.npmmirror.com; style-src ''self'' ''unsafe-inline'' https://registry.npmmirror.com https://fonts.googleapis.com; font-src ''self'' data: https://registry.npmmirror.com https://fonts.gstatic.com; img-src ''self'' data: https:; connect-src ''self'' https://admin.mlou.xyz https://v1.hitokoto.cn https://waline-1-p3250854.deta.app; frame-src ''self'' https://waline-1-p3250854.deta.app; object-src ''none''; base-uri ''self''; form-action ''self'' https://waline-1-p3250854.deta.app">'
+    - '<meta http-equiv="Content-Security-Policy" content="default-src ''self''; script-src ''self'' ''unsafe-inline'' https://registry.npmmirror.com https://giscus.app; style-src ''self'' ''unsafe-inline'' https://registry.npmmirror.com https://fonts.googleapis.com https://giscus.app; font-src ''self'' data: https://registry.npmmirror.com https://fonts.gstatic.com; img-src ''self'' data: https:; connect-src ''self'' https://hexo-cms-web.vercel.app https://v1.hitokoto.cn https://giscus.app; frame-src ''self'' https://giscus.app; object-src ''none''; base-uri ''self''; form-action ''self''">'
     -
   # Inject custom footer html code
   footer:
@@ -394,7 +424,10 @@ plugins:
   # Mermaid JS. Requires hexo-filter-mermaid-diagrams (npm i hexo-filter-mermaid-diagrams). See https://mermaid.js.org/
   mermaid:
     enable: false # enable mermaid or not
-    version: "9.3.0" # default v9.3.0
+    version: "11.4.1" # Redefine 2.9 default
+    theme:
+      light: default
+      dark: dark
 # PLUGINS <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<< end
 
 
@@ -404,6 +437,9 @@ page_templates:
   friends_column: 2
   # Tags page style
   tags_style: blur # blur, cloud
+  masonry:
+    batch_size: 12
+    initial_batch_size: 24
 # PAGE TEMPLATES <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<< end
 
 
@@ -412,7 +448,7 @@ cdn:
   # Whether to enable CDN
   enable: true
   # CDN Provider
-  provider: staticfile # staticfile, bootcdn, cdnjs, jsdelivr, unpkg, custom
+  provider: npmmirror # npmmirror, zstatic, cdnjs, jsdelivr, unpkg, custom
   # Custom CDN URL
   # format example: https://cdn.custom.com/hexo-theme-redefine/${version}/source/${path}
   # The ${path} must be in the source folder of the theme

@@ -1,7 +1,7 @@
 (function () {
   function init() {
     if (typeof loadQexoFriends === 'function') {
-      loadQexoFriends('qexo-friends', 'https://admin.mlou.xyz/');
+      loadQexoFriends('qexo-friends', 'https://hexo-cms-web.vercel.app/');
     }
   }
 

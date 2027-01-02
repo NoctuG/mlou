@@ -1,7 +1,7 @@
 (function () {
   function init() {
     if (typeof showQexoTalks === 'function') {
-      showQexoTalks('qexot', 'https://admin.mlou.xyz/', 5);
+      showQexoTalks('qexot', 'https://hexo-cms-web.vercel.app/', 5);
     }
   }
 

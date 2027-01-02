@@ -326,11 +326,10 @@ articles:
 
 # COMMENT >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>> start
 comment:
-  # Temporarily disabled: Deta Space hosting for the old Waline endpoint was shut down.
-  # Retain its configuration so comments can be re-enabled with a verified replacement.
-  enable: false
+  # Giscus stores new comments in GitHub Discussions. Retain old Waline settings for historical recovery.
+  enable: true
   # Comment system
-  system: waline # waline, gitalk, twikoo, giscus
+  system: giscus # waline, gitalk, twikoo, giscus
   # System configuration
   config:
     # Waline comment system. See https://waline.js.org/
@@ -355,15 +354,15 @@ comment:
       region: # Twikoo region. can be empty
     # Giscus comment system. See https://giscus.app/
     giscus:
-      repo: # Github repository name e.g. EvanNotFound/hexo-theme-redefine
-      repo_id: # Github repository id
-      category: # Github discussion category
-      category_id: # Github discussion category id
+      repo: NoctuG/mlou
+      repo_id: R_kgDOHgYHgg
+      category: Announcements
+      category_id: DIC_kwDOHgYHgs4DO_RK
       mapping: pathname # Which value to use as the unique identifier for the page. e.g. pathname, url, title, og:title. DO NOT USE og:title WITH PJAX ENABLED since pjax will not update og:title when the page changes
-      strict: 0 # Whether to enable strict mode. e.g. 0, 1
-      reactions_enabled: 1 # Whether to enable reactions. e.g. 0, 1
-      emit_metadata: 0 # Whether to emit metadata. e.g. 0, 1
-      lang: en # Giscus language. e.g. en, zh-CN, zh-TW
+      strict: '1' # Match the article pathname exactly
+      reactions_enabled: '1'
+      emit_metadata: '0'
+      lang: zh-CN
       input_position: bottom # Place the comment box above/below the comments. e.g. top, bottom
       loading: lazy # Load the comments lazily
 # COMMENT <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<< end
@@ -394,7 +393,7 @@ inject:
   enable: true
   # Inject custom head html code
   head: 
-    - '<meta http-equiv="Content-Security-Policy" content="default-src ''self''; script-src ''self'' ''unsafe-inline'' https://registry.npmmirror.com; style-src ''self'' ''unsafe-inline'' https://registry.npmmirror.com https://fonts.googleapis.com; font-src ''self'' data: https://registry.npmmirror.com https://fonts.gstatic.com; img-src ''self'' data: https:; connect-src ''self'' https://hexo-cms-web.vercel.app https://v1.hitokoto.cn https://waline-1-p3250854.deta.app; frame-src ''self'' https://waline-1-p3250854.deta.app; object-src ''none''; base-uri ''self''; form-action ''self'' https://waline-1-p3250854.deta.app">'
+    - '<meta http-equiv="Content-Security-Policy" content="default-src ''self''; script-src ''self'' ''unsafe-inline'' https://registry.npmmirror.com https://giscus.app; style-src ''self'' ''unsafe-inline'' https://registry.npmmirror.com https://fonts.googleapis.com; font-src ''self'' data: https://registry.npmmirror.com https://fonts.gstatic.com; img-src ''self'' data: https:; connect-src ''self'' https://hexo-cms-web.vercel.app https://v1.hitokoto.cn https://giscus.app; frame-src ''self'' https://giscus.app; object-src ''none''; base-uri ''self''; form-action ''self''">'
     -
   # Inject custom footer html code
   footer:
